@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    overflow-x: hidden; /* Mencegah scroll horizontal tidak sengaja */
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    position: sticky; /* Tetap menempel di atas */
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 60px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- CARD PREVIEW STYLES --- */
+.card-preview {
+    background-color: white;
+    border-radius: 15px; /* Requirement: 15px */
+    padding: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.1); /* Requirement: Shadow settings */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.card-preview:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.15);
+}
+
+.card-preview h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.card-preview p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    /* Membatasi teks preview max 3 baris */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- MODAL OVERLAY --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f8f9fa;
+    z-index: 100;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    overflow-y: auto; /* Memastikan overlay bisa discroll jika layar sangat pendek */
+}
+
+.modal-overlay.active {
+    display: block; /* Menggunakan block agar wrapper bekerja */
+    opacity: 1;
+}
+
+.modal-content-wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+/* --- MODAL NAVIGATION (Header Back Button) --- */
+.modal-header {
+    padding: 20px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-back {
+    background: white;
+    border: none;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%; /* Bulat */
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sedikit shadow agar terlihat di HP */
+}
+
+.btn-back:hover {
+    background-color: #eee;
+}
+
+.btn-back svg {
+    width: 28px;
+    height: 28px;
+    stroke: #000;
+    stroke-width: 2.5;
+}
+
+/* --- FULL CARD --- */
+.full-card {
+    background-color: white;
+    border-radius: 20px; /* Requirement: 20px */
+    padding: 50px;
+    max-width: 900px;
+    width: 90%;
+    /* Flexbox untuk sticky footer di dalam card */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    min-height: 60vh; /* Minimal tinggi agar terlihat proporsional */
+}
+
+.full-card h1 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.full-card-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    white-space: pre-line;
+    margin-bottom: 40px; /* Jarak ke tombol bawah */
+    flex-grow: 1; /* Mendorong footer ke bawah */
+}
+
+/* --- MODAL FOOTER (Next/Prev) --- */
+.modal-footer {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+}
+
+.nav-btn {
+    background: none;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    border-color: #333;
+    background-color: #333;
+    color: white;
+}
+
+.nav-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: #888;
+    stroke-width: 2.5;
+}
+
+.nav-btn:hover svg {
+    stroke: white;
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: #eee;
+}
+
+.nav-btn:disabled:hover {
+    background-color: transparent;
+}
+.nav-btn:disabled:hover svg {
+    stroke: #888;
+}
+
+/* ========================================= */
+/* RESPONSIVE DESIGN (MOBILE & TABLET)       */
+/* ========================================= */
+
+@media (max-width: 768px) {
+    /* Header lebih kecil */
+    header {
+        padding: 20px 15px;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Container utama lebih rapat ke pinggir */
+    .container {
+        padding: 0 15px 40px 15px;
+    }
+
+    /* Kartu Preview: Font lebih kecil, padding lebih rapat */
+    .card-preview {
+        padding: 20px;
+    }
+    .card-preview h2 {
+        font-size: 1.3rem;
+    }
+    .card-preview p {
+        font-size: 0.95rem;
+    }
+
+    /* Modal Full Card: Hampir full screen di HP */
+    .full-card {
+        width: 92%; /* Lebih lebar di HP */
+        padding: 30px 20px; /* Padding dalam dikurangi */
+        border-radius: 20px; /* Tetap round 20px */
+    }
+
+    .full-card h1 {
+        font-size: 1.8rem; /* Judul tidak terlalu besar */
+    }
+
+    .full-card-body {
+        font-size: 1rem; /* Ukuran teks nyaman dibaca di HP */
+    }
+
+    /* Navigasi Modal */
+    .modal-header {
+        padding: 15px; /* Kurangi padding atas */
+    }
+
+    /* Tombol Navigasi Bawah */
+    .nav-btn {
+        width: 45px;
+        height: 45px;
+    }
+}

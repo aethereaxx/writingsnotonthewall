@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta tag ini KUNCI agar web responsif di HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Portfolio Tulisan Saya</title>
+    
+    <!-- Mengambil Font Poppins dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN UTAMA -->
+    <header>
+        <h1>Writings not on the wall</h1>
+    </header>
+
+    <main class="container" id="cardContainer">
+        <!-- Kartu akan dimasukkan di sini secara otomatis oleh JavaScript -->
+    </main>
+
+    <!-- HALAMAN DETAIL (OVERLAY) -->
+    <div id="modalOverlay" class="modal-overlay">
+        
+        <!-- Wrapper untuk konten agar bisa di-center dengan baik -->
+        <div class="modal-content-wrapper">
+            
+            <!-- Tombol Back Kiri Atas -->
+            <div class="modal-header">
+                <button class="btn-back" onclick="closeCard()" aria-label="Kembali">
+                    <!-- Icon Panah Kiri -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Konten Kartu Full -->
+            <div class="full-card">
+                <h1 id="modalTitle">Judul Tulisan</h1>
+                <div id="modalBody" class="full-card-body">
+                    Isi tulisan akan muncul di sini...
+                </div>
+                
+                <!-- Tombol Navigasi Next/Prev di dalam Card (Bagian Bawah) -->
+                <div class="modal-footer">
+                    <button class="nav-btn" id="prevBtn" onclick="prevCard()" aria-label="Sebelumnya">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <button class="nav-btn" id="nextBtn" onclick="nextCard()" aria-label="Selanjutnya">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>
